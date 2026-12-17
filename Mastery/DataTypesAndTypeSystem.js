@@ -63,6 +63,9 @@ console.log(num+2n); //9007199254740993n
 //typeof null -> object
 //typeof undefined -> undefined
 //typeof NaN -> number
+//typeof function(){} -> function
+//typeof [] -> object
+//typeof {} -> object
 
 //---------------------------------------------------------
 
