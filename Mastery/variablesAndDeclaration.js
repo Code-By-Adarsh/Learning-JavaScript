@@ -4,7 +4,7 @@
 // var
 // window me add hota hai
 // function scoped hota hai
-// can be redeclared and reinitialized
+// can be redeclared and reassigned
 
 // let
 // block{} scoped hota hai
