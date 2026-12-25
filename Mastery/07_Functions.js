@@ -89,7 +89,7 @@ function hny8(v1){
 //Higher-Order Functions
 //A higher-order function is a function that takes another function as an argument, or returns a function as a result.
 
-hny8(hny7()); //Happy New Year 2027,7
+hny8(hny7); //Happy New Year 2027,7
 //here hny8 is a higher-order function because it takes another function hny7 as an argument and calls it inside its body.
 
 //------------------------------------------------------------------------
