@@ -7,17 +7,17 @@
 //Function declaration
 function hny1(){
     console.log("Happy New Year 1");
-}
+};
 
 //Function Expression
 let hny2 = function(){
     console.log("Happy New Year 2");
-}
+};
 
 //Fat Arrow Function
 let hny3 = () => {
     console.log("Happy New Year 3");
-}
+};
 
 hny1();
 hny2();
@@ -30,7 +30,7 @@ hny3();
 
 function add(num1, num2){ //Parameters are num1 and num2
     console.log(num1 + num2);
-}
+};
 
 add(10,20); //Arguments are 10 and 20
 
@@ -41,7 +41,7 @@ add(10,20); //Arguments are 10 and 20
 
 function hny4(p1="Alice",p2="Bob"){
     console.log(`Happy New Year ${p1} and ${p2}`);
-}
+};
 
 hny4(); //Happy New Year Alice and Bob
 hny4("Charlie"); //Happy New Year Charlie and Bob
@@ -53,7 +53,7 @@ hny4("Me","Vo"); //Happy New Year Me and Vo
 function hny5(p1,p2,...names){
     console.log(`Happy New Year ${p1} and ${p2}`);
     console.log(`Happy New Year ${names.join(", ")}`);
-}
+};
 
 hny5("Me","Vo","Alice","Bob","Charlie"); //Happy New Year Alice, Bob, Charlie
 
@@ -65,7 +65,7 @@ hny5("Me","Vo","Alice","Bob","Charlie"); //Happy New Year Alice, Bob, Charlie
 function hny6(p1,p2){
     return `Happy New Year ${p1} and ${p2}`;
     console.log("This line will not be executed"); //This line will not be executed
-}
+};
 
 let message = hny6("Alice", "Bob"); //Here we are storing the return value of the function in a variable called message and if we expect that we get value here then we are thinking wrong kyoki hum abhi function ke return value ko bas store kiye hai print ke liye hume uss variable ke sath deal krna padega
 
@@ -78,11 +78,11 @@ console.log(message); //Happy New Year Alice and Bob
 
 function hny7(){
     console.log("Happy New Year 2027,7");
-}
+};
 
 function hny8(v1){
     return v1;
-}
+};
 
 //------------------------------------------------------------------------
 
@@ -101,11 +101,11 @@ let adarsh = 10;
 
 function pureFunction(){
     return adarsh * 2; //This function is pure because it always returns the same output for the same input and does not have any side effects.
-}
+};
 
 function impureFunction(){
     adarsh++; //This function is impure because it has a side effect of changing the value of adarsh.
-}
+};
 
 //------------------------------------------------------------------------
 
@@ -120,7 +120,7 @@ function outerFunction(){
     }
 
     return innerFunction;
-}
+};
 
 let Counter = outerFunction(); //outerFunction() run ho chuka, khatam bhi ho gya
 Counter(); //1
@@ -139,7 +139,7 @@ function hny9(){
             let c = 30;
         }
     }
-}
+};
 
 //here we can see a sbhi function me accessible hoga, b sirf hny10 and hny11 me hoga hny9 ke outer space me nhi hoga and c sirf hny11 me accessible hoga. This is lexical scoping.
 
@@ -152,6 +152,24 @@ function hny9(){
     console.log("Happy New Year 2027, Me apne aap chal jaunga kyoki me IIFE hu")
 })();
 
+(function nameValaIIFE(){
+    console.log("Happy New Year 2027, Me apne aap chal jaunga kyoki me bhi IIFE hu")
+})();
+
+//Use case of IIFE:
+let shery = (function(){
+    let score = 0;
+    return {
+        getScore: function(){
+            console.log(score);
+        },
+        setScore: function(newScore){
+            score = newScore;
+            console.log(score);
+        }
+    }
+})();
+
 //------------------------------------------------------------------------
 
 //Hoisting In Functions:
@@ -161,7 +179,7 @@ hny12(); //Me declared function hu isiliye me defined se phle bhi chal skta hu.
 
 function hny12(){
     console.log("Me declared function hu isiliye me defined se phle bhi chal skta hu.")
-}
+};
 
 //It works only in function declarations, not in function expressions or arrow functions inme referenceError : cannot accessed before initialization aata hai.Var ke case me hoisting to hoti hai but uppar undefined chla jata hai normal variable ke hoisting ki tarah jisse jab hum call krte hai upper to typeError: is not a function aata hai.
 
@@ -170,16 +188,16 @@ function hny12(){
 
 var hny13 = function(){
     console.log("We run.")
-}
+};
 
 //------------------------------------------------------------------------
 
-
-function hny14(v1){
-    console.log("Hi");
-    v1();
+function discountCalculator(discount){
+    return function(price){
+        return price-price*(discount/100);
+    }
 }
 
-hny14(function(){
-    console.log("Hi hi");
-})
+let tenCalculator = discountCalculator(10);
+let thirtyCalculator = discountCalculator(30);
+
